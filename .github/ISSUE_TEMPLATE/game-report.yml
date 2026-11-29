@@ -1,0 +1,53 @@
+name: Báo kết quả game / Game report
+description: Game chạy thế nào trên máy của bạn / How a game runs on your device
+labels: [game-report]
+body:
+  - type: markdown
+    attributes:
+      value: "Không đính kèm BIOS Sony, file game hay link tải. / Do not attach Sony BIOS, game files or download links."
+  - type: input
+    id: game
+    attributes:
+      label: Game (tên + mã đĩa / name + disc code)
+      placeholder: Naruto Ultimate Ninja 2 (SLUS-21575)
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Máy / Device (chip, Android version)
+      placeholder: Galaxy Note 9 (Exynos 9810), Android 10
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Bản core / Core version
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: bios
+    attributes:
+      label: BIOS
+      options:
+        - gamecenter-ps2-bios.bin
+        - BIOS dump của tôi / my own dump
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Tình trạng / Status
+      options:
+        - Chơi trọn được / Playable
+        - Vào game nhưng có lỗi / In-game with issues
+        - Đứng ở menu hoặc phim / Stops at menu or movie
+        - Không khởi động / Does not boot
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Chi tiết / Details
+      description: Tốc độ, thiết lập đã đổi, lỗi thấy được, log / Speed, changed options, visible issues, log
