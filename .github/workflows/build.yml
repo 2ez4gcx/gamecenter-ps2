@@ -12,6 +12,8 @@ permissions:
 
 env:
   NDK_VERSION: '28.2.13676358'
+  # Bản BIOS gói kèm / bundled BIOS release of 2ez4gcx/gamecenter-ps2-bios
+  BIOS_VERSION: 'v0.1.0'
 
 jobs:
   android:
@@ -59,7 +61,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir bios
-          gh release download --repo 2ez4gcx/gamecenter-ps2-bios --dir bios \
+          gh release download "$BIOS_VERSION" --repo 2ez4gcx/gamecenter-ps2-bios --dir bios \
             --pattern gamecenter-ps2-bios.bin --pattern LICENSE --pattern NOTICE
 
       - name: Package
